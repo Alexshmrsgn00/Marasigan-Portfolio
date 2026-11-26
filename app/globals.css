@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root{--bg:#fff;--ink:#000;--mute:#5a5f5b;--line:#e3e6e3;--soft:#f2f7f3;--deep:#00873a;--grad:linear-gradient(135deg,#00c853 0%,#7be000 60%,#c6f600 100%)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#fff;--mute:#a4aaa5;--line:#222a24;--soft:#0d130f;--deep:#00c853;color-scheme:dark}}
+@media print{:root{--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f5f5f5;--deep:#00873a}}
+
+@theme inline{
+  --color-bg:var(--bg);--color-ink:var(--ink);--color-mute:var(--mute);--color-line:var(--line);--color-soft:var(--soft);--color-deep:var(--deep);--color-brand:#00c853;
+  --font-sans:var(--font-dm),system-ui,sans-serif;
+  --font-display:var(--font-bricolage),var(--font-dm),sans-serif;
+}
+@theme{
+  --animate-buzz:buzz 3.2s ease-in-out infinite;
+  --animate-grow:grow .9s cubic-bezier(.2,.8,.2,1) both;
+  --animate-ping-green:ping-green 2s infinite;
+  @keyframes buzz{0%,16%,100%{transform:none}2%{transform:translateX(-4px) rotate(-2deg)}4%{transform:translateX(4px) rotate(2deg)}6%{transform:translateX(-4px) rotate(-2deg)}8%{transform:translateX(4px) rotate(2deg)}10%{transform:translateX(-3px) rotate(-1.5deg)}12%{transform:translateX(3px) rotate(1.5deg)}14%{transform:translateX(-2px)}}
+  @keyframes grow{from{transform:scaleY(0)}}
+  @keyframes ping-green{0%{box-shadow:0 0 0 0 rgba(0,200,83,.6)}100%{box-shadow:0 0 0 10px rgba(0,200,83,0)}}
+}
+@utility bg-grad{background-image:var(--grad)}
+
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{line-height:1.6}
+:focus-visible{outline:3px solid #00c853;outline-offset:3px}
+
+/* Buttons */
+.btn{position:relative;display:inline-block;overflow:hidden;border-radius:999px;background-image:var(--grad);color:#000;font-weight:700;padding:.875rem 1.5rem;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -10px rgba(0,200,83,.8)}
+.btn:hover::after{left:130%}
+.btn-ghost{background-image:none;border:2px solid var(--ink);color:var(--ink);padding:calc(.875rem - 2px) calc(1.5rem - 2px)}
+.btn-ghost:hover{background-image:var(--grad);color:#000;border-color:transparent}
+.on-dark .btn-ghost{color:#fff;border-color:#fff}
+.on-dark .btn-ghost:hover{color:#000;border-color:transparent}
+
+/* Scroll-triggered shooting stars (elements are created by components/Sky.jsx) */
+.sky::before{content:"";position:absolute;top:0;left:0;width:3px;height:3px;border-radius:50%;background:#00c853;box-shadow:12vw 22vh #00c853,34vw 9vh #00c853,58vw 27vh #00c853,76vw 6vh #00c853,90vw 31vh #00c853,18vw 62vh #00c853,52vw 74vh #00c853,84vw 80vh #00c853,6vw 88vh #00c853;animation:twinkle 4s ease-in-out infinite}
+.sky i{position:absolute;top:var(--y);left:var(--x);width:var(--l);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(0,200,83,.7) 70%,#fff);opacity:0;transform:rotate(var(--r));animation:shoot 1.2s cubic-bezier(.3,.6,.4,1) forwards}
+.sky i::after{content:"";position:absolute;right:-2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #00c853,0 0 22px 7px rgba(0,200,83,.55)}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.55}}
+
+/* Phone widget open state (hover, keyboard focus, or tap) */
+.pf{transform:translateY(calc(100% - 150px));transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.pf:is(:hover,:focus-within,[data-open="true"]){transform:none}
+.pf:is(:hover,:focus-within,[data-open="true"]) .pf-in{animation:none}
+.pf-call{transition:height .4s,margin .4s,opacity .3s}
+.pf:is(:hover,:focus-within,[data-open="true"]) .pf-call{height:0;margin-top:.875rem;opacity:0}
