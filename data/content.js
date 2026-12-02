@@ -3,8 +3,8 @@ export const profile = {
   name: "Alexandra Marasigan",
   short: "Alexandra M.",
   location: "Makati City, Philippines",
-  email: "you@example.com", // TODO: your real email
-  phone: "+63 900 000 0000", // TODO: your real number
+  email: "alexandramarasigan3712@gmail.com",
+  phone: "+63 931 787 5480",
   tel: "+639000000000",
 };
 

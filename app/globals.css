@@ -40,9 +40,11 @@ body{line-height:1.6}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.55}}
 
-/* Phone widget open state (hover, keyboard focus, or tap) */
-.pf{transform:translateY(calc(100% - 150px));transition:transform .5s cubic-bezier(.2,.9,.2,1)}
-.pf:is(:hover,:focus-within,[data-open="true"]){transform:none}
+/* Phone widget: tilted in the bottom-left corner */
+.pf{transform-origin:top left;transform:translate(-6%,calc(100% - 110px)) rotate(-10deg);transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .4s}
+.pf[data-hidden="true"]{transform:translate(-6%,calc(100% + 90px)) rotate(-10deg);opacity:0;pointer-events:none}
+/* open on hover, keyboard focus or tap: straighten up */
+.pf:is(:hover,:focus-within,[data-open="true"]){transform:translateX(16px);opacity:1;pointer-events:auto}
 .pf:is(:hover,:focus-within,[data-open="true"]) .pf-in{animation:none}
 .pf-call{transition:height .4s,margin .4s,opacity .3s}
 .pf:is(:hover,:focus-within,[data-open="true"]) .pf-call{height:0;margin-top:.875rem;opacity:0}

@@ -16,7 +16,7 @@ export default function Hero() {
           Hi, I’m Alexandra. I build websites people remember.
         </h1>
         <p className="my-6 max-w-[46ch] text-mute">
-          I’m a web developer with 6 years of experience building fast, clean sites and data dashboards with React, Next.js, PHP and MySQL.
+          I’m a web developer with 7 years of experience building fast, clean sites and data dashboards with React, Next.js, PHP and MySQL.
         </p>
         <div className="flex flex-wrap gap-3 print:hidden">
           <a href="#contact" className="btn">Get a free quote</a>

@@ -18,10 +18,11 @@ const actions = [
   ["Email", ML, `mailto:${profile.email}`],
 ];
 // TODO: add your real profile links
-const socials = [["LinkedIn", "in", "#"], ["Behance", "Bē", "#"], ["GitHub", "Gh", "#"], ["Facebook", "f", "#"]];
+const socials = [["LinkedIn", "in", "https://www.linkedin.com/in/alexandra-marasigan-5770b01a6/"], ["Upwork", "up", "https://www.upwork.com/freelancers/~01efef6e22aa5b7652?mp_source=share"], ["GitHub", "Gh", "https://github.com/Alexshmrsgn00"], ["Facebook", "f", "https://www.facebook.com/zandramarasigan/"]];
 
 export default function PhoneWidget() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const ref = useRef(null);
 
   // Tap to open on touch screens; tap outside to close.
@@ -31,12 +32,25 @@ export default function PhoneWidget() {
     return () => document.removeEventListener("click", close);
   }, []);
 
+  // Hide while scrolling, show again after 0.8s of idle.
+  useEffect(() => {
+    let timer;
+    const onScroll = () => {
+      setHidden(true);
+      setOpen(false);
+      clearTimeout(timer);
+      timer = setTimeout(() => setHidden(false), 800);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); };
+  }, []);
+
   return (
-    <aside ref={ref} tabIndex={0} aria-label="Contact card: let’s talk" data-open={open}
+    <aside ref={ref} tabIndex={0} aria-label="Contact card: let’s talk" data-open={open} data-hidden={hidden}
       onClick={(e) => { if (!e.target.closest("a")) setOpen((o) => !o); }}
-      className="pf fixed bottom-0 left-4 z-50 w-[250px] cursor-pointer outline-none print:hidden">
+      className="pf fixed bottom-0 left-0 z-50 w-[min(90vw,340px)] cursor-pointer outline-none sm:w-[305px] print:hidden">
       <div className="pf-in origin-bottom animate-buzz motion-reduce:animate-none">
-        <div className="rounded-t-[38px] border-[5px] border-b-0 border-[#1d2a21] bg-black px-4 pb-5 pt-3 text-center text-sm leading-snug text-white shadow-[0_0_0_1px_#2b332d,0_-14px_44px_-12px_rgba(0,200,83,.6)]">
+        <div className="rounded-t-[38px] border-[5px] border-b-0 border-[#1d2a21] bg-black px-4 pb-16 pt-3 text-center text-sm leading-snug text-white shadow-[0_0_0_1px_#2b332d,0_-14px_44px_-12px_rgba(0,200,83,.6)]">
           <div className="relative flex items-center justify-between px-2 text-[13px] font-bold">
             <span>2:21</span>
             <i className="absolute left-1/2 -top-0.5 h-5 w-[70px] -translate-x-1/2 rounded-xl bg-[#151a16]" />
@@ -48,7 +62,7 @@ export default function PhoneWidget() {
           <div className="inline-block rounded-full bg-[#26302a] px-3.5 py-1 text-[11px] font-bold tracking-widest">LET’S TALK</div>
 
           <h3 className="mb-1.5 mt-4 font-display text-2xl font-extrabold leading-[1.05]">{profile.name}</h3>
-          <p className="mb-3.5 text-[13px] text-[#aab1ab]">Web developer in {profile.location}.</p>
+          <p className="mb-3.5 text-[13px] text-[#aab1ab]">Web Developer.</p>
           <div className="grid grid-cols-3 gap-2">
             {actions.map(([label, d, href]) => (
               <a key={label} href={href} className="grid justify-items-center gap-1 rounded-xl bg-[#161d18] px-1 py-2.5 text-xs font-semibold text-brand transition hover:-translate-y-0.5 hover:bg-brand hover:text-black">
