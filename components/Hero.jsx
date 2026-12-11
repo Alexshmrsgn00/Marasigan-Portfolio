@@ -44,7 +44,7 @@ export default function Hero() {
       id="home"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="relative grid items-center gap-14 pb-24 pt-12 md:grid-cols-[1.1fr_1fr] print:block print:pb-6 print:pt-0"
+      className="relative grid items-center gap-14 pb-24 pt-6 md:grid-cols-[1.1fr_1fr] print:block print:pb-6 print:pt-0"
     >
       {/* Faint green grid + a spotlight that follows the mouse */}
       <div
@@ -68,7 +68,7 @@ export default function Hero() {
           Alexandra Marasigan · Web developer
         </p>
 
-        <h1 className={`${enter} font-display text-[clamp(40px,5.8vw,76px)] font-extrabold leading-[1.02] tracking-tight`} style={rise(0.2)}>
+        <h1 className={`${enter} font-display text-[clamp(40px,5.8vw,56px)] font-extrabold leading-[1.02] tracking-tight`} style={rise(0.2)}>
           Hi, I’m{" "}
           <span className="animate-shimmer bg-[linear-gradient(90deg,#00c853,#c6f600,#00c853)] bg-[length:200%_100%] bg-clip-text text-transparent motion-reduce:animate-none">Alex!</span>{" "}
           I create websites that scroll smooth and{" "}
