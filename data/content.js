@@ -24,18 +24,21 @@ export const jobs = [
   { when: "2014 – 2019", role: "BS Information Technology", org: "STI College Balayan" },
 ];
 
-// type: web | poster | ui. kind picks the mockup drawn in components/Samples.jsx.
-// TODO: replace mockups with real screenshots (add `image: "/images/x.png"` and render it).
+// type: web | poster | video | ui. Every sample needs an `image` (file in public/images, path starts with /images/).
+// The "All" tab shows the FIRST 6 samples below, so put your best work at the top.
+// Picking a category shows every sample of that type, however many you add.
 export const samples = [
-  { title: "YES! Free WiFi website", type: "web", kind: "site", image: "./images/yesadssolution.png", dark: true },
-  { title: "Yes! Dashboard", type: "web", kind: "site2", image: "./images/yes-dashboard.png", dark: true },
-  { title: "Event launch poster", type: "poster", kind: "posterA", dark: true },
-  { title: "Promo sale poster", type: "poster", kind: "posterB" },
-  { title: "Mobile app screen", type: "ui", kind: "phone" },
-  { title: "Analytics dashboard UI", type: "ui", kind: "dash", dark: true },
+  { title: "YES! Free WiFi - Business Website and Digital Marketing Platform", type: "web", image: "/images/yesadssolution.png",  url: "https://www.yesadssolution.com/artbi" , dark: true },
+  { title: "YES! Free WiFi - Network and Advertising Management Dashboard", type: "web", image: "/images/yes-dashboard.png", url: "http://54.255.150.15/login" , dark: true },
+  { title: "EMLI School Website Design & Development", type: "web", url: "https://emli-site.vercel.app/" ,  image: "/images/emli.png", dark: true },
+  { title: "Yes!Redeem Web App", type: "web", image: "/images/yes-redeem.png", url: "https://www.yesadssolution.com/yes-redeem" ,  dark: true },
+  { title: "Promotional & Marketing Materials Design", type: "poster", image: "/images/poster-1.png" },
+  { title: "Video Marketing & Promotional Content", type: "video", image: "/images/video-1.png" },
+  // To add more, copy a line above, change title, type and image, then save the picture in public/images.
+  // { title: "Analytics dashboard UI", type: "ui", dark: true },
 ];
-export const sampleTabs = [["all", "All"], ["web", "Websites"], ["poster", "Posters"], ["ui", "UI design"]];
-export const typeLabel = { web: "Website", poster: "Poster", ui: "UI design" };
+export const sampleTabs = [["all", "All"], ["web", "Websites"], ["poster", "Posters"], ["video", "Videos"]];
+export const typeLabel = { web: "Website", poster: "Poster", video: "Video", ui: "UI design" };
 
 export const services = [
   ["Websites", "Landing pages", "One focused page that explains your offer and gets people to contact you."],

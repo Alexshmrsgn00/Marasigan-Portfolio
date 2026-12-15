@@ -10,7 +10,7 @@ const links = [
   ["Upwork", SiUpwork, "https://www.upwork.com/freelancers/~01efef6e22aa5b7652?mp_source=share"],
   ["GitHub", FaGithub, "https://github.com/Alexshmrsgn00"],
   ["Facebook", FaFacebookF, "https://www.facebook.com/zandramarasigan/"],
-  ["Instagram", FaInstagram, "https://www.instagram.com/YOUR-USERNAME/"],
+  ["Instagram", FaInstagram, "https://www.instagram.com/alexshmrsgn?lqvp=MTNmNHE4ejlrcjNuaA%3D%3D&utm_source=qr"],
 ];
 
 const nav = [["Experience", "#experience"], ["Services", "#services"], ["How it works", "#how"], ["Pricing", "#pricing"], ["Contact", "#contact"]];

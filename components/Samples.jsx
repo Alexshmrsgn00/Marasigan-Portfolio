@@ -3,11 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { Section, Heading, Sub } from "./ui";
 import { samples, sampleTabs, typeLabel } from "@/data/content";
 
+// "All" shows only the first few samples. Picking a category shows every sample of that type.
+const ALL_LIMIT = 6;
+
 export default function Samples() {
   const [filter, setFilter] = useState("all");
   const [seen, setSeen] = useState(false);
   const box = useRef(null);
-  const shown = samples.filter((s) => filter === "all" || s.type === filter);
+  const shown = filter === "all" ? samples.slice(0, ALL_LIMIT) : samples.filter((s) => s.type === filter);
+  const hidden = filter === "all" ? Math.max(0, samples.length - ALL_LIMIT) : 0;
   const count = (key) => (key === "all" ? samples.length : samples.filter((s) => s.type === key).length);
 
   // Cards animate in once the grid scrolls into view, and again each time the filter changes.
@@ -67,21 +71,37 @@ export default function Samples() {
                 <p className="px-6 text-center text-sm text-mute">Add an <code>image</code> for this sample in data/content.js</p>
               )}
 
-              {/* On touch screens there is no hover, so a small arrow is always visible. The label shows on hover. */}
-              <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-grad p-1.5 text-[13px] font-bold text-black shadow-[0_10px_24px_-10px_rgba(0,200,83,.9)] transition duration-300">
-                <span className="hidden overflow-hidden whitespace-nowrap md:block md:max-w-0 md:opacity-0 md:transition-all md:duration-300 md:group-hover/c:max-w-[7rem] md:group-hover/c:pl-2.5 md:group-hover/c:opacity-100">View details</span>
-                <svg viewBox="0 0 24 24" className="size-5 rounded-full bg-black p-1 text-white fill-none stroke-current stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round] transition duration-300 group-hover/c:rotate-45" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-              </span>
+              {/* Only shown when the sample has a link. On touch screens there is no hover, so the arrow is always visible. */}
+              {s.url && (
+                <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-grad p-1.5 text-[13px] font-bold text-black shadow-[0_10px_24px_-10px_rgba(0,200,83,.9)] transition duration-300">
+                  <span className="hidden overflow-hidden whitespace-nowrap md:block md:max-w-0 md:opacity-0 md:transition-all md:duration-300 md:group-hover/c:max-w-[7rem] md:group-hover/c:pl-2.5 md:group-hover/c:opacity-100">Visit site</span>
+                  <svg viewBox="0 0 24 24" className="size-5 rounded-full bg-black p-1 text-white fill-none stroke-current stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round] transition duration-300 group-hover/c:rotate-45" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </span>
+              )}
               <i aria-hidden="true" className="absolute bottom-0 left-0 h-1 w-0 bg-grad transition-all duration-500 group-hover/c:w-full" />
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <h3 className="font-display text-lg font-extrabold leading-tight sm:text-xl">{s.title}</h3>
+              <h3 className="font-display text-lg font-extrabold leading-tight sm:text-xl">
+                {s.url ? (
+                  // The link covers the whole card, so clicking the picture opens it too.
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.title} (opens in a new tab)`} className="outline-none after:absolute after:inset-0 after:z-20 after:rounded-3xl focus-visible:underline">
+                    {s.title}
+                  </a>
+                ) : s.title}
+              </h3>
               <span className="whitespace-nowrap rounded-full border border-line px-3 py-0.5 text-[13px] text-mute transition group-hover/c:border-brand group-hover/c:text-deep">{typeLabel[s.type]}</span>
             </div>
           </article>
         ))}
       </div>
+
+      {/* tells visitors there is more behind the filters */}
+      {hidden > 0 && (
+        <p className="mt-8 text-center text-mute">
+          Showing {ALL_LIMIT} of {samples.length}. Choose a category above to see everything in it.
+        </p>
+      )}
     </Section>
   );
 }
