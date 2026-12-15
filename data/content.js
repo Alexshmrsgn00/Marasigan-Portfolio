@@ -27,8 +27,8 @@ export const jobs = [
 // type: web | poster | ui. kind picks the mockup drawn in components/Samples.jsx.
 // TODO: replace mockups with real screenshots (add `image: "/images/x.png"` and render it).
 export const samples = [
-  { title: "YES! Free WiFi website", type: "web", kind: "site", dark: true },
-  { title: "Restaurant landing page", type: "web", kind: "site2" },
+  { title: "YES! Free WiFi website", type: "web", kind: "site", image: "./images/yesadssolution.png", dark: true },
+  { title: "Yes! Dashboard", type: "web", kind: "site2", image: "./images/yes-dashboard.png", dark: true },
   { title: "Event launch poster", type: "poster", kind: "posterA", dark: true },
   { title: "Promo sale poster", type: "poster", kind: "posterB" },
   { title: "Mobile app screen", type: "ui", kind: "phone" },

@@ -38,7 +38,7 @@ function PortraitCard() {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => { setHover(false); setTilt({ x: 0, y: 0 }); }}
       onMouseMove={onMove}
-      className="relative mx-auto aspect-[18/25] w-full max-w-[380px] print:hidden"
+      className="relative mx-auto aspect-[18/25] w-full max-w-[290px] sm:max-w-[380px] print:hidden"
       style={{ perspective: "1100px" }}
       role="img"
       aria-label="Photo of Alexandra Marasigan smiling in shallow sea water"
@@ -79,7 +79,7 @@ function PortraitCard() {
           <i className="size-2 rounded-full bg-brand" />
           {profile.location}
         </span>
-        <div className="absolute -right-3 top-10 rounded-2xl rounded-bl-sm border border-line bg-bg px-4 py-2 text-sm font-semibold shadow-[0_12px_30px_-12px_rgba(0,200,83,.7)] md:-right-6" style={{ transform: "translateZ(130px)" }} aria-hidden="true">
+        <div className="absolute right-1 top-8 rounded-2xl rounded-bl-sm border border-line bg-bg px-3.5 py-1.5 text-[13px] font-semibold sm:px-4 sm:py-2 sm:text-sm md:-right-6 md:top-10 shadow-[0_12px_30px_-12px_rgba(0,200,83,.7)]" style={{ transform: "translateZ(130px)" }} aria-hidden="true">
           Nice to meet you!
         </div>
       </div>
@@ -90,7 +90,7 @@ function PortraitCard() {
 export default function About() {
   return (
     <Section id="about">
-      <div className="grid items-center gap-12 md:grid-cols-[.85fr_1.15fr] md:gap-16">
+      <div className="grid items-center gap-14 md:grid-cols-[.85fr_1.15fr] md:gap-16">
         <PortraitCard />
 
         <div>
@@ -104,21 +104,23 @@ export default function About() {
 
           <div className="mb-8 grid gap-3 sm:grid-cols-3">
             {values.map(([title, text, d]) => (
-              <div key={title} className="rounded-2xl border border-line bg-soft p-4 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_16px_32px_-16px_rgba(0,200,83,.55)]">
-                <span className="mb-3 grid size-9 place-items-center rounded-xl bg-grad text-black">
+              <div key={title} className="flex items-start gap-4 rounded-2xl border border-line bg-soft p-4 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_16px_32px_-16px_rgba(0,200,83,.55)] sm:block">
+                <span className="mb-0 grid size-10 shrink-0 sm:mb-3 sm:size-9 place-items-center rounded-xl bg-grad text-black">
                   <svg viewBox="0 0 24 24" className="size-[18px] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><path d={d} /></svg>
                 </span>
-                <h3 className="font-display text-lg font-extrabold leading-tight">{title}</h3>
-                <p className="mt-1 text-sm text-mute">{text}</p>
+                <div>
+                  <h3 className="font-display text-lg font-extrabold leading-tight">{title}</h3>
+                  <p className="mt-1 text-sm text-mute">{text}</p>
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-3 gap-3 border-t border-line pt-6">
+          <div className="grid grid-cols-3 gap-4 border-t border-line pt-6">
             {stats.map(([n, label]) => (
               <div key={label}>
-                <b className="block font-display text-4xl font-extrabold leading-tight text-deep">{n}</b>
-                <small className="text-sm text-mute">{label}</small>
+                <b className="block font-display text-3xl font-extrabold leading-tight text-deep sm:text-4xl">{n}</b>
+                <small className="block text-[13px] leading-snug text-mute sm:text-sm">{label}</small>
               </div>
             ))}
           </div>

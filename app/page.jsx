@@ -10,6 +10,7 @@ import Pricing from "@/components/Pricing";
 import Contact from "@/components/Contact";
 import PhoneWidget from "@/components/PhoneWidget";
 import { profile } from "@/data/content";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -27,9 +28,7 @@ export default function Home() {
           <Pricing />
           <Contact />
         </main>
-        <footer className="pb-[170px] text-center text-sm text-mute print:hidden">
-          {profile.name} · Web developer based in {profile.location}
-        </footer>
+        <Footer />
       </div>
       <PhoneWidget />
     </>
