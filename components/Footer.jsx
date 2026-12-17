@@ -27,6 +27,13 @@ export default function Footer() {
     return () => io.disconnect();
   }, []);
 
+  // The glow and the lit-up grid follow the mouse across the footer.
+  const move = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
   const rise = "data-[in=false]:opacity-0 data-[in=true]:animate-rise motion-reduce:data-[in=false]:opacity-100 motion-reduce:data-[in=true]:animate-none";
 
   return (
@@ -34,13 +41,30 @@ export default function Footer() {
     <footer
       ref={ref}
       data-in={seen}
-      className="relative left-1/2 mt-16 w-screen -translate-x-1/2 overflow-hidden border-t border-line bg-soft print:hidden"
-      style={{ backgroundImage: "radial-gradient(ellipse 70% 90% at 50% 110%,rgba(0,200,83,.28),transparent 70%)" }}
+      onMouseMove={move}
+      className="group/f relative left-1/2 mt-20 w-screen -translate-x-1/2 overflow-hidden rounded-t-[32px] bg-bg text-ink md:rounded-t-[56px] print:hidden"
+      // White footer: these colors replace the dark-theme colors for everything inside it.
+      style={{
+        "--bg": "#ffffff",
+        "--ink": "#0b0f0c",
+        "--mute": "#5a655d",
+        "--line": "#dde4df",
+        "--soft": "#f3f6f3",
+        "--deep": "#00913a",
+        backgroundImage: "radial-gradient(ellipse 70% 90% at 50% 110%,rgba(0,200,83,.16),transparent 70%)",
+      }}
     >
       {/* gradient line on top */}
-      <div aria-hidden="true" className="h-[3px] w-full bg-[linear-gradient(90deg,transparent,#00c853,#c6f600,transparent)]" />
+      <div aria-hidden="true" className="relative z-10 h-1 w-full bg-[linear-gradient(90deg,#00c853,#c6f600)]" />
 
-      <div className="mx-auto max-w-[1080px] px-6 pt-16">
+      {/* faint grid, the same idea as the hero, fading out toward the bottom */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(0,0,0,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(180deg,#000,transparent_75%)]" />
+
+      {/* mouse effect: a soft green glow, and the grid lines light up green around the cursor */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/f:opacity-100 max-md:hidden" style={{ background: "radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(0,200,83,.16),transparent 70%)" }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(0,200,83,.55)_1px,transparent_1px),linear-gradient(90deg,rgba(0,200,83,.55)_1px,transparent_1px)] opacity-0 transition-opacity duration-500 [background-size:48px_48px] [mask-image:radial-gradient(230px_circle_at_var(--mx,50%)_var(--my,50%),#000,transparent_70%)] group-hover/f:opacity-100 max-md:hidden" />
+
+      <div className="relative mx-auto max-w-[1080px] px-6 pt-16">
         {/* call to action + social icons */}
         <div className={`flex flex-col items-start justify-between gap-10 md:flex-row md:items-center ${rise}`}>
           <div>
@@ -72,7 +96,7 @@ export default function Footer() {
       </div>
 
       {/* quick links */}
-      <nav aria-label="Footer" className={`mx-auto mt-14 max-w-[1080px] px-6 ${rise}`}>
+      <nav aria-label="Footer" className={`relative mx-auto mt-14 max-w-[1080px] px-6 ${rise}`}>
         <ul className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6 font-bold">
           {nav.map(([label, href]) => (
             <li key={label}>
@@ -83,7 +107,7 @@ export default function Footer() {
       </nav>
 
       {/* bottom bar */}
-      <div className="mx-auto mt-6 max-w-[1080px] px-6">
+      <div className="relative mx-auto mt-6 max-w-[1080px] px-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pb-[170px] pt-6 text-sm text-mute md:pb-[120px]">
           <p>© {new Date().getFullYear()} {profile.name} · Web developer based in {profile.location}</p>
           <a href="#" className="group/t inline-flex items-center gap-2 font-bold text-ink transition hover:text-deep">

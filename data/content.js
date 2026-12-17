@@ -10,7 +10,7 @@ export const profile = {
 
 export const nav = [
   ["Home", "#home"], ["About", "#about"], ["Experience", "#experience"],
-  ["Samples", "#samples"], ["Services", "#services"], ["Pricing", "#pricing"],
+  ["Projects", "#samples"], ["Services", "#services"], ["Pricing", "#pricing"],
 ];
 
 export const stats = [["6", "Years of experience"], ["500+", "Websites maintained"], ["3", "Companies worked with"]];
@@ -27,14 +27,19 @@ export const jobs = [
 // type: web | poster | video | ui. Every sample needs an `image` (file in public/images, path starts with /images/).
 // The "All" tab shows the FIRST 6 samples below, so put your best work at the top.
 // Picking a category shows every sample of that type, however many you add.
+// Websites: add url: "https://..." and the whole card opens that link in a new tab ("" = no link).
+// Posters and videos: clicking the card opens a pop-up. `image` is the thumbnail and the poster you see in the pop-up.
+//   Video from a file:  video: "/videos/promo.mp4"  (save the file in public/videos)
+//   Video from YouTube: embed: "https://www.youtube.com/embed/VIDEO_ID"
 export const samples = [
-  { title: "YES! Free WiFi - Business Website and Digital Marketing Platform", type: "web", image: "/images/yesadssolution.png",  url: "https://www.yesadssolution.com/artbi" , dark: true },
-  { title: "YES! Free WiFi - Network and Advertising Management Dashboard", type: "web", image: "/images/yes-dashboard.png", url: "http://54.255.150.15/login" , dark: true },
-  { title: "EMLI School Website Design & Development", type: "web", url: "https://emli-site.vercel.app/" ,  image: "/images/emli.png", dark: true },
-  { title: "Yes!Redeem Web App", type: "web", image: "/images/yes-redeem.png", url: "https://www.yesadssolution.com/yes-redeem" ,  dark: true },
-  { title: "Promotional & Marketing Materials Design", type: "poster", image: "/images/poster-1.png" },
-  { title: "Video Marketing & Promotional Content", type: "video", image: "/images/video-1.png" },
-  // To add more, copy a line above, change title, type and image, then save the picture in public/images.
+  { title: "YES! Free WiFi - Business Website and Digital Marketing Platform", type: "web", image: "/images/yesadssolution.png", url: "https://yesadssolution.com/artbi", dark: true },
+  { title: "YES! Free WiFi - Network and Advertising Management Dashboard", type: "web", image: "/images/yes-dashboard.png", url: "https://54.255.150.15/", dark: true },
+  { title: "EMLI School Website Design & Development", type: "web", image: "/images/emli.png", url: "https://emli-site.vercel.app/", dark: true },
+  { title: "Yes!Redeem Web App", type: "web", image: "/images/yes-redeem.png", url: "https://yesadssolution.com/yes-redeem", dark: true },
+  { title: "Promotional & Marketing Materials Design", type: "poster", image: "/images/batangas-port.png" },
+  { title: "Video Marketing & Promotional Content", type: "video", image: "/images/eng-cover.png", video: "/images/english-version.mp4" },
+  // Additional samples:
+
   // { title: "Analytics dashboard UI", type: "ui", dark: true },
 ];
 export const sampleTabs = [["all", "All"], ["web", "Websites"], ["poster", "Posters"], ["video", "Videos"]];
